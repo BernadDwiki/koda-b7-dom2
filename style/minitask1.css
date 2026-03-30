@@ -1,0 +1,55 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+
+  .password-wrapper {
+    position: relative;
+    width: 320px;
+
+    input {
+      width: 100%;
+      padding: 10px 44px 10px 12px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      font-size: 1rem;
+      outline: none;
+      background: #fff;
+      color: #333;
+      transition: border-color 0.2s;
+
+      &:focus {
+        border-color: #555;
+      }
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+
+      img {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}

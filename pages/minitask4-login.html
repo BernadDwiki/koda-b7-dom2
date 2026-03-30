@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — DOM Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style/minitask4.css"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <div class="login-wrapper">
+    <div class="login-container">
+      <div class="card">
+        <div class="card-title">Selamat datang 👋</div>
+        <div class="card-sub">Masuk ke akun Anda untuk melanjutkan</div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Masukkan username" autocomplete="off"/>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Min. 8 karakter"/>
+          <div class="error-msg" id="password-error">⚠ Password minimal 8 karakter</div>
+        </div>
+
+        <div class="error-msg" id="login-error">⚠ Username atau password salah</div>
+
+        <button class="btn" onclick="handleLogin()">Masuk →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/minitask4-login.js"></script>
+</body>
+</html>

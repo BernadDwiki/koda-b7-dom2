@@ -1,0 +1,170 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f0f;
+  --card: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #f5f5f5;
+  --muted: #777;
+  --accent: #f97316;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 48px 24px;
+}
+
+/* ── HEADER ── */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h1 {
+    font-family: "Syne", sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    span {
+      color: var(--accent);
+    }
+  }
+
+  p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ── GRID ── */
+#pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 380px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s, border-color 0.2s;
+  cursor: default;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .card-id {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  img {
+    width: 96px;
+    height: 96px;
+    image-rendering: pixelated;
+  }
+
+  .card-name {
+    font-family: "Syne", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+  }
+
+  .card-types {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ── TYPE BADGES ── */
+.type-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  text-transform: capitalize;
+  color: #fff;
+
+  &.type-fire     { background: #e25822; }
+  &.type-water    { background: #3a8fd1; }
+  &.type-grass    { background: #5a9e3e; }
+  &.type-electric { background: #c8a800; color: #111; }
+  &.type-ice      { background: #5abfcf; }
+  &.type-fighting { background: #b83a30; }
+  &.type-poison   { background: #8b3fa8; }
+  &.type-ground   { background: #b8860b; }
+  &.type-flying   { background: #6d8fc4; }
+  &.type-psychic  { background: #d63a7a; }
+  &.type-bug      { background: #6a8f1f; }
+  &.type-rock     { background: #8b7355; }
+  &.type-ghost    { background: #4a3f6b; }
+  &.type-dragon   { background: #4a2fcf; }
+  &.type-dark     { background: #3a3030; }
+  &.type-steel    { background: #7a8fa8; }
+  &.type-fairy    { background: #c97ab2; }
+  &.type-normal   { background: #888; }
+}
+
+/* ── LOADING / ERROR ── */
+#status {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  grid-column: 1 / -1;
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

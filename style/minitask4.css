@@ -1,0 +1,205 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d0d0f;
+  --surface: #16161a;
+  --border: #2a2a32;
+  --accent: #f0522a;
+  --accent2: #ff8c6b;
+  --text: #f0ede8;
+  --muted: #7a7a8a;
+  --success: #3ecf8e;
+  --error: #ff4d6d;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+
+}
+
+/* ═══════════════════════
+   LOGIN
+═══════════════════════ */
+.login-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+ 
+  & .login-container {
+    width: 100%;
+    max-width: 360px;
+ 
+    & h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+ 
+    & .form-group {
+      margin-bottom: 1rem;
+ 
+      & label {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+      }
+ 
+      & input {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.65rem 0.85rem;
+        color: var(--text);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+ 
+        &:focus {
+          border-color: var(--accent);
+        }
+      }
+ 
+      & .error-msg {
+        font-size: 0.78rem;
+        color: var(--error);
+        margin-top: 0.3rem;
+        opacity: 0;
+        transition: opacity 0.2s;
+ 
+        &.show {
+          opacity: 1;
+        }
+      }
+    }
+ 
+    & .error-msg {
+      font-size: 0.78rem;
+      color: var(--error);
+      margin-top: 0.3rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+ 
+      &.show {
+        opacity: 1;
+      }
+    }
+ 
+    & .btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.7rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+ 
+      &:hover { background: #d44520; }
+      &:active { opacity: 0.85; }
+    }
+  }
+}
+
+/* ═══════════════════════
+   HOME
+═══════════════════════ */
+.home-wrapper {
+  min-height: 100vh;
+  position: relative;
+
+  & header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(22, 22, 26, 0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    & .header-brand {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      & span {
+        color: var(--accent);
+      }
+    }
+
+    & .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+
+      & .user-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.4rem 1rem 0.4rem 0.5rem;
+
+        & .avatar {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, var(--accent), var(--accent2));
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: "Syne", sans-serif;
+          font-weight: 700;
+          font-size: 0.75rem;
+        }
+
+        & .user-name {
+          font-size: 0.85rem;
+          font-weight: 500;
+        }
+      }
+
+      & .logout-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 0.45rem 1rem;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        cursor: pointer;
+
+        &:hover {
+          border-color: var(--error);
+          color: var(--error);
+        }
+      }
+    }
+  }
+}
+

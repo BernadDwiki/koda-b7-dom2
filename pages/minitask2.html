@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Minitask 2 – Hamburger Navbar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style/minitask2.css"/>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="logo">Koda<span>.</span></div>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#">Tentang</a></li>
+        <li><a href="#">Kursus</a></li>
+        <li><a href="#">Blog</a></li>
+        <li class="cta"><a href="#">Daftar Sekarang</a></li>
+      </ul>
+
+      <!-- Hamburger Button (visible < 768px) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#">Tentang</a></li>
+        <li><a href="#">Kursus</a></li>
+        <li><a href="#">Blog</a></li>
+        <li class="cta-m"><a href="#">Daftar Sekarang</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <script src="../js/minitask2.js"></script>
+
+</body>
+</html>
